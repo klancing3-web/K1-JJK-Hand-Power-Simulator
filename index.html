@@ -5,77 +5,57 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>K1 Labs — JJK Hand Power Simulator</title>
 <style>
-:root{--cyan:#67efff;--violet:#bd75ff;--red:#ff526d;--blue:#48a9ff}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030510;color:#eaf7ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#18243b 0,#080d1b 55%,#030510 100%);overflow:hidden}
-video{position:absolute;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.66}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030510;color:#edf7ff;font-family:system-ui,Arial,sans-serif}
+#app{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 48%,#15223c 0,#080d1b 56%,#02040c 100%);overflow:hidden}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.72}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,16,.82),transparent 25%,transparent 65%,rgba(3,5,16,.92));pointer-events:none}
-header{position:absolute;z-index:4;top:env(safe-area-inset-top,12px);left:18px;right:18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.brand{font-size:11px;letter-spacing:4px;color:#83efff;font-weight:700}.headline{font-size:clamp(26px,5vw,42px);line-height:1.02;letter-spacing:1px;margin-top:8px;font-weight:900}.headline span{color:#ae7cff}.sub{font-size:11px;letter-spacing:2px;color:#aebbd1;margin-top:9px}
-.live{border:1px solid #354665;background:#0c1428d9;border-radius:30px;padding:10px 14px;font-size:12px;color:#8fffd0;white-space:nowrap}
-#status{position:absolute;z-index:4;top:26%;left:0;right:0;text-align:center;color:#d7e8ff;font-size:14px;text-shadow:0 2px 8px #000}
-.panel{position:absolute;z-index:4;left:16px;right:16px;bottom:calc(94px + env(safe-area-inset-bottom,0px));border:1px solid #3b4a6d;border-radius:24px;background:rgba(7,12,29,.91);box-shadow:0 12px 45px #0009;padding:18px 16px;text-align:center;backdrop-filter:blur(14px)}
-#power{font-size:clamp(26px,6vw,42px);font-weight:900;letter-spacing:4px;color:var(--cyan);text-shadow:0 0 20px currentColor}
-#desc{font-size:13px;color:#d1d9eb;margin-top:4px}
-#gesture{font-size:12px;color:#8deaff;margin-top:10px;letter-spacing:1px}
-.controls{position:absolute;z-index:5;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:12px;right:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-button{border:1px solid #425477;background:#101a32eF;color:#eaf5ff;border-radius:16px;padding:12px 15px;font-size:12px;font-weight:700;letter-spacing:.5px}
-button.primary{background:linear-gradient(120deg,#153f55,#32245e);border-color:#6485a8;color:#9af5ff}
-#hint{position:absolute;z-index:4;bottom:calc(77px + env(safe-area-inset-bottom,0px));left:12px;right:12px;text-align:center;font-size:10px;line-height:1.5;color:#aab8d0}
-@media(min-width:700px){.panel{left:50%;right:auto;transform:translateX(-50%);width:min(640px,80vw);bottom:95px}.controls{bottom:24px}#hint{bottom:78px}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#030510d9 0%,transparent 28%,transparent 68%,#030510ed 100%);pointer-events:none}
+header{position:absolute;z-index:3;top:max(16px,env(safe-area-inset-top));left:20px;right:20px;display:flex;justify-content:space-between;gap:12px}
+.brand{font-size:10px;letter-spacing:3px;color:#8af0ff;font-weight:800}.heading{font-size:clamp(27px,6vw,43px);line-height:1.03;font-weight:900;margin-top:8px}.heading span{color:#b57aff}.sub{font-size:10px;letter-spacing:2px;color:#b8c5dc;margin-top:8px}
+.live{border:1px solid #43516e;background:#10182dd9;border-radius:28px;padding:10px 13px;height:max-content;color:#9effd0;font-size:12px}
+#status{position:absolute;z-index:3;top:30%;left:20px;right:20px;text-align:center;font-size:14px;color:#dcecff;text-shadow:0 2px 8px #000}
+.panel{position:absolute;z-index:3;left:16px;right:16px;bottom:calc(112px + env(safe-area-inset-bottom));text-align:center;border:1px solid #3a496a;border-radius:24px;background:#080e20eF;padding:18px 14px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(12px)}
+#power{font-size:clamp(28px,7vw,42px);font-weight:900;letter-spacing:3px;color:#70efff;text-shadow:0 0 22px currentColor}#desc{font-size:13px;color:#d2dced;margin-top:5px}#gesture{font-size:11px;letter-spacing:1px;color:#8cecff;margin-top:10px}
+#hint{position:absolute;z-index:3;bottom:calc(87px + env(safe-area-inset-bottom));left:14px;right:14px;text-align:center;font-size:10px;line-height:1.45;color:#b6c4da}
+.controls{position:absolute;z-index:4;bottom:calc(20px + env(safe-area-inset-bottom));left:10px;right:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+button{border:1px solid #475879;background:#101a32;color:#eff8ff;border-radius:15px;padding:13px 14px;font-weight:750;font-size:12px;letter-spacing:.3px}button.main{background:linear-gradient(120deg,#16445a,#34265e);color:#a4f6ff;border-color:#6687ae}
+#error{display:none;position:absolute;z-index:6;left:15px;right:15px;top:42%;padding:14px;border-radius:14px;background:#301321;border:1px solid #ff718b;color:#ffe5eb;font-size:12px;text-align:center}
+@media(min-width:700px){.panel{width:min(620px,80vw);left:50%;right:auto;transform:translateX(-50%);bottom:110px}.controls{bottom:25px}#hint{bottom:82px}}
 </style>
 </head>
-<body>
-<div id="stage">
-<video id="video" autoplay playsinline muted></video>
-<canvas id="fx"></canvas><div id="shade"></div>
-<header><div><div class="brand">K1 LABS · CURSED ENERGY SYSTEM</div><div class="headline">HAND POWER<br><span>SIMULATOR</span></div><div class="sub">LIVE GESTURE CONTROL · CINEMATIC VFX</div></div><div class="live">● CAMERA LIVE</div></header>
-<div id="status">Allow camera access · Keep your hand centered</div>
-<div class="panel"><div id="power">READY</div><div id="desc">Show your hand to begin controlling cursed energy.</div><div id="gesture">INDEX = BLUE · MIDDLE = RED · JOIN BOTH = HOLLOW PURPLE</div></div>
-<div id="hint">Index finger only: BLUE · Middle finger only: RED · Extend both: charge both · Touch the two fingertips: HOLLOW PURPLE</div>
-<div class="controls"><button class="primary" id="start">◉ START CAMERA</button><button id="stop">■ STOP</button><button id="fullscreen">⛶ FULL SCREEN</button></div>
-</div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {HandLandmarker,FilesetResolver} from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-const video=document.querySelector('#video'), canvas=document.querySelector('#fx'), ctx=canvas.getContext('2d');
-const powerEl=document.querySelector('#power'),descEl=document.querySelector('#desc'),gestureEl=document.querySelector('#gesture'),statusEl=document.querySelector('#status');
-let landmarker=null,stream=null,running=false,lastVideoTime=-1,hand=null,mode='READY',lastSeen=0;
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x000000,0);
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);camera.position.z=9;
-scene.add(new THREE.AmbientLight(0x9bcfff,1.5));
-const point=new THREE.PointLight(0x63dfff,3,30);point.position.set(0,2,6);scene.add(point);
-const orbGeo=new THREE.SphereGeometry(.22,32,32);
-function makeOrb(color){const g=new THREE.Group();const m=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:2.5,metalness:.25,roughness:.2});const s=new THREE.Mesh(orbGeo,m);g.add(s);const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.018,8,64),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9}));g.add(ring);const ring2=new THREE.Mesh(new THREE.TorusGeometry(.48,.008,8,64),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.55}));ring2.rotation.x=1.2;g.add(ring2);scene.add(g);g.visible=false;return g}
-const blueOrb=makeOrb(0x259cff),redOrb=makeOrb(0xff345e),purpleOrb=makeOrb(0xb45cff);
-const core=new THREE.Mesh(new THREE.SphereGeometry(.34,48,48),new THREE.MeshBasicMaterial({color:0xf1d5ff}));purpleOrb.add(core);core.visible=false;
-const energyGroup=new THREE.Group();scene.add(energyGroup);
-const particles=[];
-for(let i=0;i<180;i++){const geo=new THREE.SphereGeometry(.012+Math.random()*.018,6,6),mat=new THREE.MeshBasicMaterial({color:[0x5feaff,0x9e6cff,0xff5d87][i%3],transparent:true,opacity:.75});const p=new THREE.Mesh(geo,mat);energyGroup.add(p);particles.push({mesh:p,phase:Math.random()*Math.PI*2,r:.6+Math.random()*2.1,speed:.5+Math.random()*1.5})}
-const clock=new THREE.Clock();
-function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
-addEventListener('resize',resize);resize();
-function screenToWorld(p){return new THREE.Vector3((.5-p.x)*7.2,(.5-p.y)*7.2,0)}
-function fingerExtended(lm,tip,pip,mcp){return lm[tip].y < lm[pip].y-.025 && lm[tip].y < lm[mcp].y-.02}
-function drawSkeleton(lm){ctx.clearRect(0,0,innerWidth,innerHeight);if(!lm)return;const links=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];ctx.lineWidth=3;ctx.strokeStyle='#72edff';ctx.shadowColor='#4adfff';ctx.shadowBlur=12;for(const [a,b] of links){ctx.beginPath();ctx.moveTo((1-lm[a].x)*innerWidth,lm[a].y*innerHeight);ctx.lineTo((1-lm[b].x)*innerWidth,lm[b].y*innerHeight);ctx.stroke()}ctx.shadowBlur=18;for(let i=0;i<lm.length;i++){ctx.beginPath();ctx.arc((1-lm[i].x)*innerWidth,lm[i].y*innerHeight,i===8||i===12?6:3,0,Math.PI*2);ctx.fillStyle=(i===8?'#55baff':i===12?'#ff5875':'#a9faff');ctx.fill()}ctx.shadowBlur=0}
-function setMode(m){if(mode===m)return;mode=m;const map={BLUE:['BLUE','A focused blue pull gathers at your index fingertip.','#5dbbff'],RED:['RED','A crimson repulsion charge forms at your middle fingertip.','#ff6078'],CHARGE:['BLUE + RED','Bring the two glowing fingertips together.','#d18aff'],PURPLE:['HOLLOW PURPLE','Blue and Red have fused into one imaginary mass.','#d58aff'],READY:['READY','Show your hand to begin controlling cursed energy.','#67efff'],INFINITY:['INFINITY','A shimmering spatial barrier surrounds your hand.','#67efff']};const v=map[m]||map.READY;powerEl.textContent=v[0];descEl.textContent=v[1];powerEl.style.color=v[2];gestureEl.textContent=m==='PURPLE'?'FUSED ENERGY · HOLLOW PURPLE':m==='CHARGE'?'BLUE + RED · BRING FINGERTIPS TOGETHER':m==='BLUE'?'INDEX FINGER · BLUE':m==='RED'?'MIDDLE FINGER · RED':m==='INFINITY'?'OPEN PALM · INFINITY':'LIVE HAND TRACKING'}
-function showGroup(g,p){g.position.copy(p);g.visible=true}
-function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();blueOrb.rotation.z=t*1.8;redOrb.rotation.z=-t*1.6;purpleOrb.rotation.x=t*.8;purpleOrb.rotation.y=t*1.1;for(const q of particles){const a=t*q.speed+q.phase;q.mesh.position.set(Math.cos(a)*q.r,Math.sin(a*1.3)*q.r*.7,Math.sin(a*.8)*.5);q.mesh.scale.setScalar(.65+.35*Math.sin(t*3+q.phase))}energyGroup.visible=mode==='PURPLE'||mode==='CHARGE';renderer.render(scene,camera)}
-animate();
-function updateHand(lm){hand=lm;lastSeen=performance.now();drawSkeleton(lm);const idx=fingerExtended(lm,8,6,5),mid=fingerExtended(lm,12,10,9),ring=fingerExtended(lm,16,14,13),pink=fingerExtended(lm,20,18,17);const open=idx&&mid&&ring&&pink;const i=screenToWorld(lm[8]),m=screenToWorld(lm[12]);const distance=lm?Math.hypot(lm[8].x-lm[12].x,lm[8].y-lm[12].y):1;
-blueOrb.visible=false;redOrb.visible=false;purpleOrb.visible=false;
-if(idx&&mid&&distance<.075){setMode('PURPLE');showGroup(purpleOrb,i.clone().lerp(m,.5));purpleOrb.scale.setScalar(1+Math.sin(performance.now()*.012)*.08);core.visible=true}
-else if(idx&&mid){setMode('CHARGE');showGroup(blueOrb,i);showGroup(redOrb,m);core.visible=false}
-else if(idx){setMode('BLUE');showGroup(blueOrb,i);core.visible=false}
-else if(mid){setMode('RED');showGroup(redOrb,m);core.visible=false}
-else if(open){setMode('INFINITY');core.visible=false;blueOrb.visible=true;blueOrb.position.copy(screenToWorld(lm[9]));blueOrb.scale.setScalar(1.8)}
-else{setMode('READY');core.visible=false}
+<body><main id="app">
+<video id="cam" autoplay playsinline muted></video><canvas id="fx"></canvas><div class="shade"></div>
+<header><div><div class="brand">K1 LABS · CURSED ENERGY SYSTEM</div><div class="heading">HAND POWER<br><span>SIMULATOR</span></div><div class="sub">LIVE GESTURE CONTROL · CINEMATIC VFX</div></div><div class="live">● CAMERA LIVE</div></header>
+<div id="status">Tap START CAMERA, then allow camera permission.</div><div id="error"></div>
+<section class="panel"><div id="power">READY</div><div id="desc">Start the camera and place your hand in the center.</div><div id="gesture">INDEX = BLUE · MIDDLE = RED · JOIN BOTH = HOLLOW PURPLE</div></section>
+<div id="hint">Index finger only: BLUE · Middle finger only: RED · Both fingers apart: charge · Touch fingertips: HOLLOW PURPLE</div>
+<div class="controls"><button class="main" id="start">◉ START CAMERA</button><button id="stop">■ STOP</button><button id="full">⛶ FULL SCREEN</button></div>
+</main>
+<script>
+const video=document.getElementById('cam'),canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');
+const statusEl=document.getElementById('status'),errorEl=document.getElementById('error'),powerEl=document.getElementById('power'),descEl=document.getElementById('desc'),gestureEl=document.getElementById('gesture');
+let stream=null,tracker=null,raf=0,active=false,lastVideo=-1,mode='READY',lastLandmarks=null,particles=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',resize);resize();
+function setMode(m){if(mode===m)return;mode=m;const d={READY:['READY','Start the camera and place your hand in the center.','#70efff'],BLUE:['BLUE','Blue energy is gathering at your index fingertip.','#5ebaff'],RED:['RED','Red energy is gathering at your middle fingertip.','#ff5875'],CHARGE:['BLUE + RED','Move the two glowing fingertips closer together.','#d58aff'],PURPLE:['HOLLOW PURPLE','Blue and Red have fused into one violet energy sphere.','#d58aff'],INFINITY:['INFINITY','A spatial barrier surrounds your hand.','#70efff']}[m];powerEl.textContent=d[0];descEl.textContent=d[1];powerEl.style.color=d[2];gestureEl.textContent=m==='PURPLE'?'FUSED ENERGY · HOLLOW PURPLE':m==='CHARGE'?'BLUE + RED · BRING FINGERTIPS TOGETHER':m==='BLUE'?'INDEX FINGER · BLUE':m==='RED'?'MIDDLE FINGER · RED':m==='INFINITY'?'OPEN PALM · INFINITY':'LIVE HAND TRACKING'}
+function extended(lm,tip,pip){return lm[tip].y<lm[pip].y-.035}
+function xy(p){return{x:(1-p.x)*innerWidth,y:p.y*innerHeight}}
+function burst(x,y,color,count=30){for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:25+Math.random()*25,color,r:1+Math.random()*3})}}
+function glow(x,y,color,r,label){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,1,x,y,r*2.5);g.addColorStop(0,'#ffffff');g.addColorStop(.12,color);g.addColorStop(.48,color+'99');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2.5,0,Math.PI*2);ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.shadowColor=color;ctx.shadowBlur=22;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();for(let j=0;j<2;j++){ctx.save();ctx.translate(x,y);ctx.rotate(performance.now()*.001*(j?-.9:1));ctx.beginPath();ctx.ellipse(0,0,r*(1.45+j*.28),r*.45,j*.7,0,Math.PI*2);ctx.stroke();ctx.restore()}ctx.restore()}
+function render(){ctx.clearRect(0,0,innerWidth,innerHeight);const lm=lastLandmarks;if(lm){const points=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];ctx.save();ctx.strokeStyle='#71edff';ctx.lineWidth=2.5;ctx.shadowColor='#55eaff';ctx.shadowBlur=12;for(const [a,b] of points){const p=xy(lm[a]),q=xy(lm[b]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}for(let i=0;i<lm.length;i++){const p=xy(lm[i]);ctx.fillStyle='#b9fbff';ctx.beginPath();ctx.arc(p.x,p.y,[4,8,12].includes(i)?5:2.5,0,Math.PI*2);ctx.fill()}ctx.restore();
+const index=extended(lm,8,6),middle=extended(lm,12,10),ring=extended(lm,16,14),pinky=extended(lm,20,18),open=index&&middle&&ring&&pinky;
+const a=xy(lm[8]),b=xy(lm[12]),dist=Math.hypot(a.x-b.x,a.y-b.y);
+if(index&&middle&&dist<Math.min(innerWidth,innerHeight)*.095){if(mode!=='PURPLE')burst((a.x+b.x)/2,(a.y+b.y)/2,'#bd76ff',90);setMode('PURPLE');glow((a.x+b.x)/2,(a.y+b.y)/2,'#b96aff',42+Math.sin(performance.now()*.008)*5);glow((a.x+b.x)/2,(a.y+b.y)/2,'#ffffff',15)}
+else if(index&&middle){setMode('CHARGE');glow(a.x,a.y,'#299fff',22);glow(b.x,b.y,'#ff355d',22);ctx.save();ctx.setLineDash([5,8]);ctx.strokeStyle='#b78aff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore()}
+else if(index){setMode('BLUE');glow(a.x,a.y,'#299fff',27)}
+else if(middle){setMode('RED');glow(b.x,b.y,'#ff355d',27)}
+else if(open){setMode('INFINITY');const p=xy(lm[9]);glow(p.x,p.y,'#68eaff',65)}
+else setMode('READY');
 }
-async function start(){try{statusEl.textContent='Loading hand tracking…';if(!landmarker){const fileset=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');landmarker=await HandLandmarker.createFromOptions(fileset,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1})}stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});video.srcObject=stream;await video.play();running=true;statusEl.textContent='Camera active · show index or middle finger';loop()}catch(e){statusEl.textContent='Camera unavailable: allow camera permission and use HTTPS';console.error(e)}}
-function loop(){if(!running)return;if(video.readyState>=2&&video.currentTime!==lastVideoTime){lastVideoTime=video.currentTime;const result=landmarker.detectForVideo(video,performance.now());if(result.landmarks&&result.landmarks.length)updateHand(result.landmarks[0]);else{hand=null;drawSkeleton(null);if(performance.now()-lastSeen>500){blueOrb.visible=redOrb.visible=purpleOrb.visible=false;setMode('READY')}}}requestAnimationFrame(loop)}
-function stop(){running=false;if(stream)stream.getTracks().forEach(t=>t.stop());video.srcObject=null;drawSkeleton(null);blueOrb.visible=redOrb.visible=purpleOrb.visible=false;statusEl.textContent='Camera stopped';setMode('READY')}
-document.querySelector('#start').onclick=start;document.querySelector('#stop').onclick=stop;document.querySelector('#fullscreen').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
-</script>
-</body></html>
+ctx.save();ctx.globalCompositeOperation='lighter';particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.vy*=.98;p.life--;ctx.globalAlpha=Math.max(0,p.life/45);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.restore();raf=requestAnimationFrame(render)}
+render();
+async function start(){errorEl.style.display='none';if(!navigator.mediaDevices?.getUserMedia){showError('Camera API unavailable. Open this page using your HTTPS GitHub Pages address.');return}try{statusEl.textContent='Requesting camera permission…';stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}}});video.srcObject=stream;await video.play();statusEl.textContent='Camera active · loading hand tracking…';const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14');const files=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');tracker=await vision.HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'CPU'},runningMode:'VIDEO',numHands:1});active=true;statusEl.textContent='Camera active · hand tracking ready';detect()}catch(e){console.error(e);showError('Could not start: '+(e.message||e.name)+'. Check camera permission and internet, then reload the page.');statusEl.textContent='Camera setup failed';if(stream)stream.getTracks().forEach(t=>t.stop())}}
+function showError(s){errorEl.textContent=s;errorEl.style.display='block'}
+function detect(){if(!active)return;if(video.readyState>=2&&video.currentTime!==lastVideo){lastVideo=video.currentTime;try{const r=tracker.detectForVideo(video,performance.now());lastLandmarks=r.landmarks?.[0]||null;if(!lastLandmarks)setMode('READY')}catch(e){console.error(e)}}requestAnimationFrame(detect)}
+function stop(){active=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;lastLandmarks=null;ctx.clearRect(0,0,innerWidth,innerHeight);statusEl.textContent='Camera stopped';setMode('READY')}
+document.getElementById('start').addEventListener('click',start);document.getElementById('stop').addEventListener('click',stop);document.getElementById('full').addEventListener('click',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.());
+</script></body></html>
